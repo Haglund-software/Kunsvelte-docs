@@ -1,5 +1,10 @@
-export const locales = ['en', 'no'] as const;
-export type Locale = (typeof locales)[number];
+/**
+ * The languages, by their folder name in `content/`, with each one's name in that language.
+ * The texts outside the pages are in `ui.ts`, and the section titles in `sections.ts`.
+ */
+export const localeNames = { en: 'English', no: 'Norsk' };
+export type Locale = keyof typeof localeNames;
+export const locales = Object.keys(localeNames) as Locale[];
 export const defaultLocale: Locale = 'en';
 
 export function isLocale(value: string | undefined): value is Locale {
@@ -21,6 +26,3 @@ export function localizeHref(href: string, locale: string | undefined): string {
 
 /** The localStorage key for the last visited language, used by the redirect from `/`. */
 export const localeKey = 'locale';
-
-/** Each language's name in that language, for the language switcher. */
-export const localeNames: Record<Locale, string> = { en: 'English', no: 'Norsk' };

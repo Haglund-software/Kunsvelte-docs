@@ -2,18 +2,16 @@
 <script lang="ts">
 import type { Locale } from '#lib/i18n.ts';
 import { themeKey, type Theme } from '#lib/theme.ts';
+import { ui } from '#lib/ui.ts';
 
 let { locale }: { locale: Locale } = $props();
 
-const texts: Record<Locale, { label: string; system: string; light: string; dark: string }> = {
-	en: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
-	no: { label: 'Tema', system: 'System', light: 'Lys', dark: 'Mørk' }
-};
+const texts = $derived(ui(locale));
 
 const options = $derived<{ theme?: Theme; name: string }[]>([
-	{ name: texts[locale].system },
-	{ theme: 'wireframe', name: texts[locale].light },
-	{ theme: 'luxury', name: texts[locale].dark }
+	{ name: texts.themeSystem },
+	{ theme: 'wireframe', name: texts.themeLight },
+	{ theme: 'luxury', name: texts.themeDark }
 ]);
 
 // `src/app.html` sets this attribute from localStorage before the page is painted.
@@ -35,7 +33,7 @@ function select(theme: Theme | undefined) {
 }
 </script>
 
-<fieldset class="mb-4 flex min-w-0 gap-1" aria-label={texts[locale].label}>
+<fieldset class="mb-4 flex min-w-0 gap-1" aria-label={texts.theme}>
 	{#each options as option (option.theme)}
 		<button
 			class={['btn btn-sm', current === option.theme ? 'btn-neutral' : 'btn-ghost']}

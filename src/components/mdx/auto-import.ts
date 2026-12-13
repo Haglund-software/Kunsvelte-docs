@@ -14,7 +14,8 @@ export function mdx_auto_import(): Plugin {
 			if (!used.length) return;
 
 			const line = `import { ${used.join(', ')} } from '/src/components/mdx/index';`;
-			const script = /^<script(?![^>]*\bmodule\b)[^>]*>/m;
+			// mdsvex writes the page script on the same line as the end of its module script.
+			const script = /(?<=^|<\/script>)<script(?![^>]*\bmodule\b)[^>]*>/m;
 			if (script.test(code)) {
 				return { code: code.replace(script, (tag) => `${tag}\n${line}`), map: null };
 			}

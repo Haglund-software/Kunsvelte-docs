@@ -3,10 +3,11 @@ import Pager from '../../../components/docs/Pager.svelte';
 import UntranslatedNotice from '../../../components/docs/UntranslatedNotice.svelte';
 import Toc from '@mdsvex/plugin-toc/Toc.svelte';
 import { page } from '$app/state';
+import { ui } from '#lib/ui.ts';
 import type { PageProps } from './$types';
 let { data, params }: PageProps = $props();
 
-const tocLabel = $derived(params.locale === 'no' ? 'På denne siden' : 'On this page');
+const tocLabel = $derived(ui(params.locale).onThisPage);
 
 // An untranslated page shows another language's text, so search engines are sent to the original.
 const untranslated = $derived(data.locale !== params.locale);

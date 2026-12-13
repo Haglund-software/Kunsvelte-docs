@@ -3,13 +3,11 @@
 import { page } from '$app/state';
 import type { NavSection } from '#lib/docs.ts';
 import type { Locale } from '#lib/i18n.ts';
+import { ui } from '#lib/ui.ts';
 
 let { sections, locale }: { sections: NavSection[]; locale: Locale } = $props();
 
-const texts: Record<Locale, { label: string; previous: string; next: string }> = {
-	en: { label: 'Previous and next page', previous: 'Previous', next: 'Next' },
-	no: { label: 'Forrige og neste side', previous: 'Forrige', next: 'Neste' }
-};
+const texts = $derived(ui(locale));
 
 const items = $derived(
 	sections.flatMap((section) => section.groups.flatMap((group) => group.items))
@@ -25,19 +23,16 @@ const card = 'card card-border border-base-300 bg-base-100 px-4 py-3 hover:bg-ba
 </script>
 
 {#if previous || next}
-	<nav
-		class="mx-auto grid max-w-[80ch] gap-4 px-6 pb-12 sm:grid-cols-2"
-		aria-label={texts[locale].label}
-	>
+	<nav class="mx-auto grid max-w-[80ch] gap-4 px-6 pb-12 sm:grid-cols-2" aria-label={texts.pager}>
 		{#if previous}
 			<a class={card} href={previous.href} rel="prev">
-				<span class="text-sm text-base-content/70">← {texts[locale].previous}</span>
+				<span class="text-sm text-base-content/70">← {texts.previous}</span>
 				<span class="font-semibold">{previous.label}</span>
 			</a>
 		{/if}
 		{#if next}
 			<a class={[card, 'text-end sm:col-start-2']} href={next.href} rel="next">
-				<span class="text-sm text-base-content/70">{texts[locale].next} →</span>
+				<span class="text-sm text-base-content/70">{texts.next} →</span>
 				<span class="font-semibold">{next.label}</span>
 			</a>
 		{/if}

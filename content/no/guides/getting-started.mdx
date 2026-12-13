@@ -8,11 +8,11 @@ order: 1
 
 <Steps>
 
-1. Lag en `.mdx`-fil i `content/no/`, eller i en mappe inni den.
+1. Lag en `.mdx`-fil i `content/en/`, eller i en mappe inni den. Engelsk er standardspråket, så alle sider må ha en engelsk versjon.
 2. Start filen med frontmatter som setter en `title`.
 3. Skriv siden i Markdown. Du kan også bruke [komponenter](/styleguide#komponenter), uten å importere dem.
 4. Lagre. Siden vises i sidepanelet og på en adresse som følger filstien.
-5. Lag den samme filstien i `content/en/` for å oversette siden. Til du gjør det, viser det engelske nettstedet den norske siden med en melding.
+5. Lag den samme filstien i `content/no/` for å oversette siden. Til du gjør det, viser det norske nettstedet den engelske siden med en melding.
 
 </Steps>
 
@@ -34,12 +34,12 @@ draft: true # vises i `bun dev`, men ikke i bygget (standard false)
 
 Alle adresser starter med språket. Lenker du skriver i sidene, utelater det: `[Installer](/guides/install)` går til siden på leserens språk.
 
-| Fil                             | Adresse               |
-| ------------------------------- | --------------------- |
-| `content/no/index.mdx`          | `/no/`                |
-| `content/no/guides/index.mdx`   | `/no/guides/`         |
-| `content/no/guides/install.mdx` | `/no/guides/install/` |
-| `content/en/guides/install.mdx` | `/en/guides/install/` |
+| Fil                             | Adresse              |
+| ------------------------------- | -------------------- |
+| `content/no/index.mdx`          | `/no`                |
+| `content/no/guides/index.mdx`   | `/no/guides`         |
+| `content/no/guides/install.mdx` | `/no/guides/install` |
+| `content/en/guides/install.mdx` | `/en/guides/install` |
 
 <Callout type="tip">
 	Bruk de samme filnavnene på alle språk. Språkmenyen, meldingen om manglende oversettelse og lenker

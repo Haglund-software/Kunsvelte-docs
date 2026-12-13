@@ -4,6 +4,7 @@ import LanguageSwitcher from '../../components/docs/LanguageSwitcher.svelte';
 import ThemeSwitcher from '../../components/docs/ThemeSwitcher.svelte';
 import Sidebar from '../../components/docs/Sidebar.svelte';
 import { localeKey } from '#lib/i18n.ts';
+import { ui } from '#lib/ui.ts';
 import type { LayoutProps } from './$types';
 
 let { data, children }: LayoutProps = $props();
@@ -16,8 +17,12 @@ afterNavigate(() => {
 	localStorage.setItem(localeKey, data.locale);
 });
 
-const menu = $derived(data.locale === 'no' ? 'Meny' : 'Menu');
-const languageLabel = $derived(data.locale === 'no' ? 'Språk' : 'Language');
+const texts = $derived(ui(data.locale));
+
+// The server sets the language of the first page. This follows the reader to another one.
+$effect(() => {
+	document.documentElement.lang = data.locale;
+});
 </script>
 
 <div class="mx-auto max-w-7xl lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
@@ -29,12 +34,12 @@ const languageLabel = $derived(data.locale === 'no' ? 'Språk' : 'Language');
 			aria-controls="sidebar"
 			onclick={() => (open = !open)}
 		>
-			{menu}
+			{texts.menu}
 		</button>
 		<div id="sidebar" class={['mt-4 lg:mt-0 lg:block', !open && 'hidden']}>
-			<LanguageSwitcher current={data.locale} label={languageLabel} />
+			<LanguageSwitcher current={data.locale} label={texts.language} />
 			<ThemeSwitcher locale={data.locale} />
-			<Sidebar sections={data.sections} label={menu} />
+			<Sidebar sections={data.sections} label={texts.menu} />
 		</div>
 	</div>
 

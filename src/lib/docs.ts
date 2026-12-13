@@ -112,7 +112,7 @@ export function sidebar(locale: Locale): NavSection[] {
 			const inSection = listed.filter((page) => page.section === key);
 			return {
 				key,
-				title: sections[key]?.[locale] ?? titleFromFolder(key),
+				title: sections[key]?.[locale] ?? sections[key]?.en ?? titleFromFolder(key),
 				groups: [...new Set(inSection.map((page) => page.group))].map((group) => ({
 					label: group.split('/').map(titleFromFolder).join(' / '),
 					items: inSection.filter((page) => page.group === group).map((page) => page.item)

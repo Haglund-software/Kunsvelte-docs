@@ -8,7 +8,7 @@ order: 1
 
 <Steps>
 
-1. Create an `.mdx` file in `content/en/`, or in a folder inside it.
+1. Create an `.mdx` file in `content/en/`, or in a folder inside it. English is the default language, so every page needs an English version.
 2. Start the file with frontmatter that sets a `title`.
 3. Write the page in Markdown. You can use [components](/styleguide#components) too, without importing them.
 4. Save. The page appears in the sidebar and at a URL that matches its path.
@@ -34,12 +34,12 @@ draft: true # show in `bun dev`, leave out of builds (default false)
 
 Every URL starts with the language. Links you write in pages leave it out: `[Install](/guides/install)` goes to the page in the reader's language.
 
-| File                            | URL                   |
-| ------------------------------- | --------------------- |
-| `content/en/index.mdx`          | `/en/`                |
-| `content/en/guides/index.mdx`   | `/en/guides/`         |
-| `content/en/guides/install.mdx` | `/en/guides/install/` |
-| `content/no/guides/install.mdx` | `/no/guides/install/` |
+| File                            | URL                  |
+| ------------------------------- | -------------------- |
+| `content/en/index.mdx`          | `/en`                |
+| `content/en/guides/index.mdx`   | `/en/guides`         |
+| `content/en/guides/install.mdx` | `/en/guides/install` |
+| `content/no/guides/install.mdx` | `/no/guides/install` |
 
 <Callout type="tip">
 	Keep the file names the same in every language. The language menu, the "not translated yet"

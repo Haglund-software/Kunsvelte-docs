@@ -6,6 +6,7 @@
 import type { Snippet } from 'svelte';
 import { page } from '$app/state';
 import { defaultLocale, isLocale } from '#lib/i18n.ts';
+import { ui } from '#lib/ui.ts';
 
 type Type = 'note' | 'tip' | 'warning' | 'danger';
 
@@ -17,10 +18,6 @@ interface Props {
 
 let { type = 'note', title, children }: Props = $props();
 
-const titles = {
-	en: { note: 'Note', tip: 'Tip', warning: 'Warning', danger: 'Danger' },
-	no: { note: 'Merk', tip: 'Tips', warning: 'Advarsel', danger: 'Fare' }
-};
 const styles: Record<Type, string> = {
 	note: 'alert-info',
 	tip: 'alert-success',
@@ -29,7 +26,7 @@ const styles: Record<Type, string> = {
 };
 
 const locale = $derived(isLocale(page.params.locale) ? page.params.locale : defaultLocale);
-const heading = $derived(title ?? titles[locale][type]);
+const heading = $derived(title ?? ui(locale)[type]);
 </script>
 
 <aside class={['mb-[1.25em] alert alert-soft', styles[type]]} aria-label={heading}>
