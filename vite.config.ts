@@ -9,8 +9,11 @@ import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { mdx_auto_import } from './src/components/mdx/auto-import.ts';
+
+// Railway sets this in builds. On other hosts, set it to your domain, without https://.
+const { RAILWAY_PUBLIC_DOMAIN: domain } = loadEnv('production', '.', 'RAILWAY_');
 
 export default defineConfig({
 	// content/ is outside src/, so the dev server must be allowed to serve it
@@ -34,6 +37,9 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
+
+			// The address used in canonical links.
+			paths: { origin: domain ? `https://${domain}` : undefined },
 
 			// Puts the small stylesheets in the HTML, so only the main one blocks rendering.
 			inlineStyleThreshold: 2048,

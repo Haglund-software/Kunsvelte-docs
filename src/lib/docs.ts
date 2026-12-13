@@ -66,6 +66,11 @@ export function findPage(locale: Locale, path: string) {
 	return path ? (pages.get(path) ?? pages.get(`${path}/index`)) : pages.get('index');
 }
 
+/** The URL path of every page in a language, such as `guides/images`, or an empty string for the start page. */
+export function pagePaths(locale: Locale) {
+	return [...pagesFor(locale).keys()].map((path) => path.replace(/(^|\/)index$/, ''));
+}
+
 const titleFromFolder = (name: string) =>
 	name.charAt(0).toUpperCase() + name.slice(1).replaceAll('-', ' ');
 

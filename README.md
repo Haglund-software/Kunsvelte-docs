@@ -33,9 +33,8 @@ bun run dev
 
 #### To check the sveltekit setup:
 
-
-
 #### **bun run check** looks for:
+
 - Unused CSS
 - Svelte A11y hints
 - JavaScript/TypeScript compiler errors
@@ -52,7 +51,7 @@ bun run check
 bun run lint
 ```
 
-#### *Linting checks code for likely bugs, suspicious patterns, and rule violations without running it; formatting rewrites code layout—such as indentation and spacing—for consistency. They complement each other: use a linter to find issues and a formatter to standardize appearance.*
+#### _Linting checks code for likely bugs, suspicious patterns, and rule violations without running it; formatting rewrites code layout—such as indentation and spacing—for consistency. They complement each other: use a linter to find issues and a formatter to standardize appearance._
 
 ---
 
@@ -62,7 +61,7 @@ bun run lint
 bun run format
 ```
 
---- 
+---
 
 ## Deployment
 

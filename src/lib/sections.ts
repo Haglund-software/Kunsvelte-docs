@@ -7,5 +7,6 @@ import type { Locale } from './i18n.ts';
 export const sections: Record<string, Record<Locale, string>> = {
 	'': { en: 'Home', no: 'Hjem' },
 	guides: { en: 'Guides', no: 'Veiledninger' },
-	account: { en: 'Account', no: 'Konto' }
+	account: { en: 'Account', no: 'Konto' },
+	deployment: { en: 'Deployment', no: 'Utrulling' }
 };

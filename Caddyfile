@@ -1,0 +1,33 @@
+{
+	admin off
+	# Railway handles HTTPS.
+	auto_https off
+}
+
+# Railway sets PORT.
+:{$PORT:8080} {
+	root /srv
+
+	# /en/guides/ -> /en/guides
+	@slash path_regexp ^((?:/[^/\\]+)+)/$
+	redir @slash {re.1}{?query} 308
+
+	# File names in here change with their content. Everything else is checked for updates.
+	@immutable {
+		path /_app/immutable/*
+		file
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	header ?Cache-Control no-cache
+
+	# /en/guides -> /srv/en/guides.html
+	try_files {path} {path}.html
+	file_server {
+		precompressed br gzip
+	}
+
+	handle_errors {
+		header Content-Type "text/html; charset=utf-8"
+		respond `<!doctype html><title>Page not found</title><h1>Page not found</h1><a href="/">Go to the docs</a>`
+	}
+}
