@@ -75,7 +75,7 @@ export function sidebar(locale: Locale): NavSection[] {
 		.filter(([, page]) => !page.metadata.unlisted)
 		.map(([path, page]) => {
 			const folders = path.split('/');
-			const name = folders.pop()!;
+			const name = folders.pop() ?? '';
 			const route = (name === 'index' ? folders : [...folders, name]).join('/');
 
 			return {

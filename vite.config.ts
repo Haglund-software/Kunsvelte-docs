@@ -1,4 +1,3 @@
-import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { page_data } from '@mdsvex/plugin-page-data';
@@ -8,7 +7,7 @@ import { anchors } from '@mdsvex/plugin-anchors';
 import { figures } from '@mdsvex/plugin-figures';
 import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { mdsvex } from 'mdsvex';
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { mdx_auto_import } from './src/components/mdx/auto-import.ts';
@@ -18,7 +17,6 @@ export default defineConfig({
 	server: { fs: { allow: ['content'] } },
 	resolve: { alias: { '@assets': '/content/assets' } },
 	plugins: [
-		// svelteDevtools(),
 		tailwindcss(),
 		enhancedImages(),
 		mdx_auto_import(),
@@ -37,10 +35,23 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
+			// Puts the small stylesheets in the HTML, so only the main one blocks rendering.
+			inlineStyleThreshold: 2048,
+
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
+			adapter: adapter({
+				// default options are shown. On some platforms
+				// these options are set automatically — see below
+
+				pages: 'build',
+				assets: 'build',
+				fallback: undefined,
+				// Writes .br and .gz files next to each file, for the proxy to serve.
+				precompress: true,
+				strict: true
+			})
 		})
 	],
 	devtools: { apply: 'serve', clientAuth: true, enabled: false }

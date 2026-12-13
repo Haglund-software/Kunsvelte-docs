@@ -28,6 +28,7 @@ const selected = $derived(pass.tabs.active === index);
 		id="{pass.tabs.id}-panel-{index}"
 		role="tabpanel"
 		aria-labelledby="{pass.tabs.id}-tab-{index}"
+		// biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users reach the panel's text (WAI-ARIA tabs pattern)
 		tabindex="0"
 		hidden={!selected}
 	>

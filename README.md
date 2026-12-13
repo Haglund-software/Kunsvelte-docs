@@ -1,56 +1,69 @@
-# sv
+# Kunsvelte-docs template repo
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## To use this repo clone it with git clone or click "use this template" above.
 
-## Creating a project
+### Installation:
 
-If you're seeing this, you've probably already done this step. Congrats!
+#### After cloning the repo: 
 
-```sh
-# create a new project
-npx sv create my-app
+```
+cd my-new-project
+```
+or open with code or similar.
+Bun v1.4.5 or later is the recommended runtime but Node.js also works. Examples use Bun.
+
+#### Install dependencies:
+
+```
+bun i; bun update
 ```
 
-To recreate this project with the same configuration:
+#### Run local build
 
-```sh
-# recreate this project
-bun x sv@1.10.0 create --template minimal --types ts --add mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc" devtools="plugins:rolldown,vite,vitest" enhanced-img tailwindcss="plugins:typography" prettier --install bun my-app
+```
+bun run dev
+```
+### Congrats the app should now be running at [localhost:5173](http://localhost:5173)!
+
+---
+
+### Development:
+
+#### Development has 3 commands to format, lint and check the project.
+
+#### To check the sveltekit setup:
+
+
+
+#### **bun run check** looks for:
+- Unused CSS
+- Svelte A11y hints
+- JavaScript/TypeScript compiler errors
+
+```
+bun run check
 ```
 
-## Adding features
+---
 
-Add features to your project with `sv add`:
+#### To lint the project 
 
-```sh
-npx sv add
+```
+bun run lint
 ```
 
-For example, to add Tailwind CSS:
+#### *Linting checks code for likely bugs, suspicious patterns, and rule violations without running it; formatting rewrites code layout—such as indentation and spacing—for consistency. They complement each other: use a linter to find issues and a formatter to standardize appearance.*
 
-```sh
-npx sv add tailwindcss
+---
+
+#### To format the project:
+
+```
+bun run format
 ```
 
-## Developing
+--- 
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Deployment
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+See [localhost:5173/en/deployment](http://localhost:5173/deployment) for a fuill guide.
