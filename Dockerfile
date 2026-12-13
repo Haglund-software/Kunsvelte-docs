@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
+# The site's domain, for canonical links
+ARG RAILWAY_PUBLIC_DOMAIN
 RUN bun run build
 
 # Serve it
