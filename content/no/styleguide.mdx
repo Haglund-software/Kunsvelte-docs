@@ -1,32 +1,36 @@
 ---
 title: Stilguide
-description: Alle elementer og komponenter dokumentasjonstemaet støtter.
+description: Alle elementene og komponentene du kan bruke på en side.
 unlisted: true
 ---
 
-# Overskrift 1
+# Stilguide
 
-Brødtekst med **fet**, _kursiv_, `kode i teksten`, <kbd>Ctrl</kbd> + <kbd>K</kbd> og en [lenke til startsiden](/). Teksten på sidene styles av Typography-utvidelsen til Tailwind.
+Her ser du alt du kan bruke på en side. Tittelen øverst er en overskrift på nivå 1.
 
-## Overskrift 2
+## Tekst
 
-### Overskrift 3
+Du kan skrive med **fet skrift**, _kursiv_ og `kode`, vise taster som <kbd>Ctrl</kbd> + <kbd>K</kbd> og lage en [lenke til forsiden](/). Utseendet kommer fra Typography-utvidelsen til Tailwind.
 
-#### Overskrift 4
+## Overskrift på nivå 2
 
-Lister:
+### Overskrift på nivå 3
 
-- Punkt
-- Et annet punkt
-  - Underpunkt
-  - Underpunkt
+#### Overskrift på nivå 4
 
-1. Nummerert punkt
-2. Et annet nummerert punkt
+## Lister
 
-> Et sitat passer til sitater. Bruk en callout til merknader og advarsler.
+- Et punkt
+- Et punkt til
+  - Et underpunkt
+  - Et underpunkt til
 
-Kodeblokk:
+1. Det første punktet
+2. Det andre punktet
+
+> Slik ser et sitat ut. Til merknader og advarsler passer en infoboks bedre.
+
+## Kode
 
 ```ts
 export function greet(name: string): string {
@@ -38,39 +42,39 @@ export function greet(name: string): string {
 bun run dev
 ```
 
-Tabell:
+## Tabeller
 
-| Element | Syntaks                                | Merknad                                                             |
-| ------- | -------------------------------------- | ------------------------------------------------------------------- |
-| Fet     | `**tekst**`                            | Sterk utheving                                                      |
-| Lenke   | `[tekst](/guides)`                     | Språket på siden legges til automatisk                              |
-| Bilde   | `![alt](@assets/fil.png "Bildetekst")` | Gjøres om til AVIF; se [Legge til bilder](/guides/images)           |
+| Element    | Slik skriver du det                  | Merknad                              |
+| ---------- | ------------------------------------ | ------------------------------------ |
+| Fet skrift | `**tekst**`                          | Fremhever det viktigste              |
+| Lenke      | `[tekst](/guides)`                   | Åpner siden på leserens språk        |
+| Bilde      | `![alt](@assets/a.png "Bildetekst")` | Se [Legg til bilder](/guides/images) |
 
-Bilde på en egen linje, med bildetekst:
+## Bilder
 
-![En dokumentasjonsside med sidepanelet til venstre, sideteksten i midten og «On this page» til høyre.](@assets/docs-layout.png 'En bildetekst, fra teksten i anførselstegn etter stien.')
+![Dokumentasjonen med menyen til venstre, teksten i midten og innholdsfortegnelsen til høyre.](@assets/docs-layout.png 'Bildeteksten står under bildet.')
+
+Med en vannrett strek kan du dele opp siden:
 
 ---
 
-Den vannrette linjen skiller seksjoner.
-
 ## Komponenter
 
-Disse virker i alle `.mdx`-sider uten import.
+Du kan bruke disse på alle sider uten å importere dem.
 
-### Callout
+### Infobokser (Callout)
 
-<Callout>En merknad: ekstra informasjon leseren kan trenge.</Callout>
+<Callout>En merknad med litt ekstra informasjon.</Callout>
 
 <Callout type="tip" title="En egen tittel">
-	Et tips, med egen tittel. En callout kan inneholde **Markdown**, lister og kode.
+	Et tips med sin egen tittel. Du kan også bruke **Markdown**, lister og kode her.
 </Callout>
 
-<Callout type="warning">Noe man bør være forsiktig med.</Callout>
+<Callout type="warning">Her bør du være forsiktig.</Callout>
 
-<Callout type="danger">Noe som ikke kan angres.</Callout>
+<Callout type="danger">Dette kan ikke angres.</Callout>
 
-### Faner
+### Faner (Tabs)
 
 <Tabs label="Pakkebehandler">
 <Tab label="bun">
@@ -89,23 +93,31 @@ npm install
 </Tab>
 </Tabs>
 
-### Steg
+### Steg (Steps)
 
 <Steps>
 
-1. Pakk inn en vanlig nummerert liste i `<Steps>`.
-2. Hvert punkt får et tall og en linje til det neste.
-3. Punktene kan ha flere avsnitt og kodeblokker.
+1. Skriv en vanlig nummerert liste inni `<Steps>`.
+2. Stegene får nummer og en strek mellom seg.
+3. Et steg kan også ha flere avsnitt og kodeblokker.
 
 </Steps>
 
-### Kort
+### Kort (LinkCard)
 
 <CardGrid>
-	<LinkCard title="Kom i gang" href="/guides/getting-started" description="Lag din første side." />
-	<LinkCard title="Konto" href="/account" description="En eksempelseksjon." />
+	<LinkCard
+		title="Kom i gang"
+		href="/guides/getting-started"
+		description="Lag din første side."
+	/>
+	<LinkCard
+		title="Sider og mapper"
+		href="/guides/pages-and-folders"
+		description="Lag nye sider og seksjoner."
+	/>
 </CardGrid>
 
-### Merker
+### Merker (Badge)
 
-Merker står i teksten: <Badge>Standard</Badge> <Badge type="success">Ny</Badge> <Badge type="warning" variant="outline">Beta</Badge> <Badge type="danger" variant="solid">Fjernet</Badge>
+Du kan sette inn merker i teksten: <Badge>Standard</Badge> <Badge type="success">Ny</Badge> <Badge type="warning" variant="outline">Beta</Badge> <Badge type="danger" variant="solid">Fjernet</Badge>

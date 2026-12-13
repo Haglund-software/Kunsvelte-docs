@@ -7,6 +7,11 @@
 	border-radius: var(--radius-box);
 }
 
+/* Long paths in the text wrap, so they don't make the page scroll sideways on phones. */
+.prose :not(pre) > code {
+	overflow-wrap: break-word;
+}
+
 .code-block {
 	--code-block-line: var(--color-base-300);
 	--code-block-radius: var(--radius-box);

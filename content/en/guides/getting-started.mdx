@@ -1,47 +1,63 @@
 ---
 title: Getting started
-description: Create your first docs page.
+description: Run the site on your computer and create your first page.
 order: 1
 ---
 
 # Getting started
 
+You need [Bun](https://bun.sh) 1.4.5 or later. Node.js works too, with `npm` in place of `bun`.
+
+## Run the site
+
 <Steps>
 
-1. Create an `.mdx` file in `content/en/`, or in a folder inside it. English is the default language, so every page needs an English version.
-2. Start the file with frontmatter that sets a `title`.
-3. Write the page in Markdown. You can use [components](/styleguide#components) too, without importing them.
-4. Save. The page appears in the sidebar and at a URL that matches its path.
-5. To translate it, create the same path in `content/no/`. Until you do, the Norwegian site shows the English page with a notice.
+1. Open the [project on GitHub](https://github.com/Haglund-software/Kunsvelte-docs), select **Use this template**, and create your own repository.
+2. Clone your repository, and open its folder in a terminal.
+3. Install the packages.
+
+   ```sh
+   bun install
+   ```
+
+4. Start the site, and open [localhost:5173](http://localhost:5173).
+
+   ```sh
+   bun run dev
+   ```
 
 </Steps>
 
-## Frontmatter
+## Create your first page
 
-```yaml
----
-title: My page # required
-description: Short summary, used by search engines.
-sidebarLabel: Short title # shorter text for the sidebar (default: title)
-order: 10 # lower numbers appear first in the sidebar (default 100)
-unlisted: true # hide from the sidebar, keep the URL working
-toc: false # hide "On this page" (default true)
-draft: true # show in `bun dev`, leave out of builds (default false)
----
-```
+<Steps>
 
-## URLs
+1. Create the file `content/en/guides/my-page.mdx`.
+2. Add this text, and save.
 
-Every URL starts with the language. Links you write in pages leave it out: `[Install](/guides/install)` goes to the page in the reader's language.
+   ```md
+   ---
+   title: My page
+   ---
 
-| File                            | URL                  |
-| ------------------------------- | -------------------- |
-| `content/en/index.mdx`          | `/en`                |
-| `content/en/guides/index.mdx`   | `/en/guides`         |
-| `content/en/guides/install.mdx` | `/en/guides/install` |
-| `content/no/guides/install.mdx` | `/no/guides/install` |
+   # My page
 
-<Callout type="tip">
-	Keep the file names the same in every language. The language menu, the "not translated yet"
-	notice, and links between pages all rely on matching paths.
-</Callout>
+   Hello from my first page.
+   ```
+
+3. Open the site again. **My page** is now under **Guides** in the sidebar, and its address is `/en/guides/my-page`.
+
+</Steps>
+
+The site updates each time you save. Read [Pages and folders](/guides/pages-and-folders) next, to add sections, choose the order, and translate pages.
+
+## Commands
+
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `bun run dev`     | Runs the site while you work             |
+| `bun run build`   | Builds the finished site in `build/`     |
+| `bun run preview` | Shows the finished site on your computer |
+| `bun run check`   | Finds type errors and unused CSS         |
+| `bun run lint`    | Finds likely bugs in the code            |
+| `bun run format`  | Formats the code                         |

@@ -9,5 +9,5 @@ export const sections: Record<string, { en: string } & Partial<Record<Locale, st
 	'': { en: 'Home', no: 'Hjem' },
 	guides: { en: 'Guides', no: 'Veiledninger' },
 	account: { en: 'Account', no: 'Konto' },
-	deployment: { en: 'Deployment', no: 'Utrulling' }
+	deployment: { en: 'Deployment', no: 'Publisering' }
 };

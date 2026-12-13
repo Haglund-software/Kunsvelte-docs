@@ -1,10 +1,58 @@
 ---
-title: Deployment guide
+title: Deployment
 sidebarLabel: Overview
+description: Build the site and put it online, on Railway or any other host.
 ---
 
-# Deployment guide
+# Deployment
 
-## Kunsvelte-docs currently ships with svelte adapter-static as default. 
+`bun run build` turns every page into an HTML file in the `build/` folder. The finished site needs no database and no Node.js server, only something that can serve files.
 
-### Want to deploy to Railway cloud? See (link)["/"]
+<CardGrid>
+	<LinkCard
+		title="Deploy on Railway"
+		href="/deployment/railway"
+		description="The quickest way. Everything is set up already."
+	/>
+	<LinkCard
+		title="Use Docker"
+		href="#use-docker"
+		description="Run the same image on your own server."
+	/>
+</CardGrid>
+
+## Use Docker
+
+The `Dockerfile` builds the site with Bun, and serves it with the Caddy web server. To try it on your computer:
+
+```sh
+docker build -t my-docs .
+docker run -p 8080:8080 my-docs
+```
+
+Then open [localhost:8080](http://localhost:8080). The site uses port 8080, unless you set another one in the `PORT` variable.
+
+## Use another host
+
+A static host can build the site without Docker. Use these settings:
+
+| Setting       | Value           |
+| ------------- | --------------- |
+| Build command | `bun run build` |
+| Output folder | `build`         |
+
+Addresses don't end in `.html`, so the host must show `guides.html` for `/guides`. Many hosts do this on their own, and others call the setting "clean URLs".
+
+## Set your domain
+
+Pages that aren't translated yet tell search engines where the original is, and that link needs your domain. Railway sets it for you. On other hosts, set this variable for the build, without `https://`:
+
+```sh
+RAILWAY_PUBLIC_DOMAIN=docs.example.com
+```
+
+With Docker, add it to the build command:
+
+```sh
+docker build --build-arg RAILWAY_PUBLIC_DOMAIN=docs.example.com -t my-docs .
+```

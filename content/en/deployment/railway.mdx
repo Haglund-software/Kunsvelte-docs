@@ -1,0 +1,65 @@
+---
+title: Deploy on Railway
+sidebarLabel: Railway
+description: Put your own copy of the site online with the Railway template, then connect it to your own repository.
+---
+
+# Deploy on Railway
+
+The template puts a copy of this site online, with a domain and HTTPS. There are no settings to fill in.
+
+<CardGrid>
+	<LinkCard
+		title="Kunsvelte-template"
+		href="https://railway.com/deploy/kunsvelte-template"
+		description="Open the template on Railway."
+	/>
+</CardGrid>
+
+## Deploy the template
+
+<Steps>
+
+1. Open the [template](https://railway.com/deploy/kunsvelte-template), and select **Deploy Now**.
+2. Sign in to Railway, and confirm.
+3. Wait for the build to finish, then open the address shown on the service.
+
+</Steps>
+
+## Edit your site
+
+A new site uses the template's repository, which you can't change. Make your own copy first:
+
+<Steps>
+
+1. Open the service's **Settings** in Railway.
+2. Under **Source**, find **Upstream Repo** and select **Eject**.
+3. Choose your GitHub account, and select **Eject service**.
+4. Clone the new repository, and follow [Getting started](/guides/getting-started).
+
+</Steps>
+
+From then on, Railway builds and publishes the site each time you push to GitHub.
+
+## Use your own domain
+
+<Steps>
+
+1. Open the service's **Settings**, and find **Public Networking**.
+2. Add your domain, and create the DNS records that Railway shows you.
+3. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on a Mac), and select **Deploy Latest Commit**.
+
+</Steps>
+
+The last step matters because the domain is read while the site is built.
+
+## Make it faster far away
+
+Railway can keep copies of the site's scripts, styles, and images close to your readers. In the service's **Settings**, find **Edge** and turn on **Enable CDN Caching**. Read more about the [Railway CDN](https://docs.railway.com/networking/cdn).
+
+## How it works
+
+Railway finds the `Dockerfile` and builds it in two stages:
+
+- **Bun** installs the packages and builds the site. Railway passes in the domain as `RAILWAY_PUBLIC_DOMAIN`.
+- **Caddy** serves the finished files, on the port Railway sets in `PORT`.

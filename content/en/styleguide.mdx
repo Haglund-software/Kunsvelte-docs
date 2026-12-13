@@ -4,17 +4,21 @@ description: Every element and component the docs theme supports.
 unlisted: true
 ---
 
-# Heading 1
+# Style guide
+
+Everything you can use on a page. The page title is a level 1 heading, and the sections below show the rest.
+
+## Text
 
 Body text with **bold**, _italic_, `inline code`, <kbd>Ctrl</kbd> + <kbd>K</kbd>, and a [link to the start page](/). Page text is styled by Tailwind's Typography plugin.
 
-## Heading 2
+## Heading level 2
 
-### Heading 3
+### Heading level 3
 
-#### Heading 4
+#### Heading level 4
 
-Lists:
+## Lists
 
 - Unordered item
 - Another item
@@ -26,7 +30,7 @@ Lists:
 
 > A blockquote is useful for quotes. For notes and warnings, use a callout.
 
-Code block:
+## Code
 
 ```ts
 export function greet(name: string): string {
@@ -38,21 +42,21 @@ export function greet(name: string): string {
 bun run dev
 ```
 
-Table:
+## Tables
 
-| Element | Syntax                               | Notes                                                           |
-| ------- | ------------------------------------ | --------------------------------------------------------------- |
-| Bold    | `**text**`                           | Strong emphasis                                                 |
-| Link    | `[text](/guides)`                    | The page language is added automatically                        |
-| Image   | `![alt](@assets/file.png "Caption")` | Converted to AVIF; see [Adding images](/guides/images)          |
+| Element | Syntax                               | Notes                                                  |
+| ------- | ------------------------------------ | ------------------------------------------------------ |
+| Bold    | `**text**`                           | Strong emphasis                                        |
+| Link    | `[text](/guides)`                    | The page language is added automatically               |
+| Image   | `![alt](@assets/file.png "Caption")` | Converted to AVIF; see [Adding images](/guides/images) |
 
-Image on a line of its own, with a caption:
+## Images
 
 ![A docs page with the sidebar on the left, the page text in the middle, and "On this page" on the right.](@assets/docs-layout.png 'A caption, from the text in quotes after the path.')
 
----
+A horizontal rule separates parts of a page:
 
-That horizontal rule separates sections.
+---
 
 ## Components
 
@@ -107,7 +111,11 @@ npm install
 		href="/guides/getting-started"
 		description="Create your first page."
 	/>
-	<LinkCard title="Account" href="/account" description="An example section." />
+	<LinkCard
+		title="Pages and folders"
+		href="/guides/pages-and-folders"
+		description="Add pages and sections."
+	/>
 </CardGrid>
 
 ### Badges

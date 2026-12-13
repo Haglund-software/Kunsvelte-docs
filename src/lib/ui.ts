@@ -15,6 +15,11 @@ const english = {
 	previous: 'Previous',
 	next: 'Next',
 
+	copy: 'Copy',
+	copyCode: 'Copy code',
+	copied: 'Copied',
+	copyFailed: 'Copy failed',
+
 	untranslatedTitle: 'Not translated yet',
 	untranslatedText: 'This page is not available in your language yet, so it is shown in English.',
 
@@ -34,12 +39,17 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 
 		theme: 'Tema',
 		themeSystem: 'System',
-		themeLight: 'Lys',
-		themeDark: 'Mørk',
+		themeLight: 'Lyst',
+		themeDark: 'Mørkt',
 
 		pager: 'Forrige og neste side',
 		previous: 'Forrige',
 		next: 'Neste',
+
+		copy: 'Kopier',
+		copyCode: 'Kopier koden',
+		copied: 'Kopiert',
+		copyFailed: 'Kunne ikke kopiere',
 
 		untranslatedTitle: 'Ikke oversatt ennå',
 		untranslatedText: 'Denne siden finnes ikke på norsk ennå, så den vises på engelsk.',

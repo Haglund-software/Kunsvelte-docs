@@ -1,68 +1,53 @@
-# Kunsvelte-docs template repo
+# Kunsvelte-docs
 
-## To use this repo clone it with git clone or click "use this template" above.
+A starter for documentation sites, built with SvelteKit 3. Write pages in Markdown, and your folders become the menu in the sidebar. It supports several languages, and light and dark mode.
 
-### Installation:
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kunsvelte-template)
 
-#### After cloning the repo: 
+**[See the live demo](https://kunsvelte-docs-production.up.railway.app)**
 
-```
-cd my-new-project
-```
-or open with code or similar.
-Bun v1.4.5 or later is the recommended runtime but Node.js also works. Examples use Bun.
+## Get started
 
-#### Install dependencies:
+You need [Bun](https://bun.sh) 1.4.5 or later. Node.js works too, with `npm` in place of `bun`.
 
-```
-bun i; bun update
-```
+1. Select **Use this template** at the top of this page, and create your own repository.
+2. Clone it, and open its folder in a terminal.
+3. Install the packages:
 
-#### Run local build
+   ```sh
+   bun install
+   ```
 
-```
-bun run dev
-```
-### Congrats the app should now be running at [localhost:5173](http://localhost:5173)!
+4. Start the site, and open [localhost:5173](http://localhost:5173):
 
----
+   ```sh
+   bun run dev
+   ```
 
-### Development:
+## Write pages
 
-#### Development has 3 commands to format, lint and check the project.
+Every `.mdx` file in `content/` is a page, and its folder decides where it appears in the sidebar.
 
-#### To check the sveltekit setup:
+- [Pages and folders](https://kunsvelte-docs-production.up.railway.app/en/guides/pages-and-folders): add pages, sections, and languages
+- [Adding images](https://kunsvelte-docs-production.up.railway.app/en/guides/images): screenshots, captions, and alt text
+- [Style guide](https://kunsvelte-docs-production.up.railway.app/en/styleguide): every element and component
+- [content/README.md](content/README.md): the full reference
 
-#### **bun run check** looks for:
+## Commands
 
-- Unused CSS
-- Svelte A11y hints
-- JavaScript/TypeScript compiler errors
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `bun run dev`     | Runs the site while you work             |
+| `bun run build`   | Builds the finished site in `build/`     |
+| `bun run preview` | Shows the finished site on your computer |
+| `bun run check`   | Finds type errors and unused CSS         |
+| `bun run lint`    | Finds likely bugs in the code            |
+| `bun run format`  | Formats the code                         |
 
-```
-bun run check
-```
+## Deploy
 
----
+The template runs on [Railway](https://railway.com/deploy/kunsvelte-template) without any settings. The site is plain HTML files, so it also runs anywhere with Docker or on any static host. See the [deployment guide](https://kunsvelte-docs-production.up.railway.app/en/deployment).
 
-#### To lint the project 
+## License
 
-```
-bun run lint
-```
-
-#### _Linting checks code for likely bugs, suspicious patterns, and rule violations without running it; formatting rewrites code layout—such as indentation and spacing—for consistency. They complement each other: use a linter to find issues and a formatter to standardize appearance._
-
----
-
-#### To format the project:
-
-```
-bun run format
-```
-
----
-
-## Deployment
-
-See [localhost:5173/en/deployment](http://localhost:5173/deployment) for a fuill guide.
+[MIT](LICENSE)

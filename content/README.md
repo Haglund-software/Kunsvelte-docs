@@ -1,5 +1,7 @@
 # Writing docs
 
+This is the full reference. For a step-by-step introduction, open the site and read **Pages and folders** (`/en/guides/pages-and-folders`).
+
 Every `.mdx` file under `content/<language>/` is a docs page. The folder structure is the navigation, and each language has its own folder with the same structure.
 
 ```text
@@ -15,7 +17,8 @@ content/
 │   └── guides/                  → "Guides" section
 │       ├── index.mdx            → /en/guides
 │       ├── getting-started.mdx  → /en/guides/getting-started
-│       └── images.mdx           → /en/guides/images
+│       ├── images.mdx           → /en/guides/images
+│       └── pages-and-folders.mdx → /en/guides/pages-and-folders
 └── no/                          ← Norwegian: the same paths
     ├── index.mdx                → /no
     └── …
@@ -28,7 +31,7 @@ content/
 - **Same paths in every language.** `content/no/guides/install.mdx` is the Norwegian version of `content/en/guides/install.mdx`. The language menu switches between them.
 - **Every page needs a version in the default language,** which is English. The build fails for a page that exists only in another language.
 - **Pages not translated yet still work.** The other languages show the English page, with a "not translated yet" notice at the top and an `en` badge in the sidebar. Search engines are pointed to the original (canonical link and `noindex`). The sample page `account/update-account` is English-only to show this.
-- **Links don't include the language.** Write `[Install](/guides/install)`. On a Norwegian page it goes to `/no/guides/install`, on an English page to `/en/guides/install`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone.
+- **Links don't include the language.** Write `[Install](/guides/install)`. On a Norwegian page it goes to `/no/guides/install`, on an English page to `/en/guides/install`. A page copied from one language to another keeps working links. Links to files (`/favicon.svg`) and links that already have a language (`/en/…`) are left alone. A link to a page or heading that doesn't exist stops the build.
 - **Text outside the pages** (buttons, labels, notices) is in `src/lib/ui.ts`. Section titles are in `src/lib/sections.ts`. Texts missing in a language are shown in English.
 
 ## Sections

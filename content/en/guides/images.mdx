@@ -1,7 +1,7 @@
 ---
 title: Adding images
 description: Add screenshots and other images to a page. The build converts and compresses them for you.
-order: 2
+order: 3
 ---
 
 # Adding images
@@ -29,15 +29,15 @@ Add images with normal Markdown. When you build the site, each image is converte
 
 This is the result:
 
-![A docs page: the navbar with search at the top, the sidebar on the left with "Adding images" selected, the page text in the middle, and "On this page" on the right.](@assets/docs-layout.png 'An example docs page. The build converted this image to AVIF.')
+![A docs page in dark mode: the sidebar on the left with "Pages and folders" selected, the page text in the middle, and "On this page" on the right.](@assets/docs-layout.png 'An example docs page. The build converted this image to AVIF.')
 
 ## Where to put images
 
-| Where             | Path in the page             | Use it for                      |
-| ----------------- | ---------------------------- | ------------------------------- |
-| `content/assets/` | `@assets/settings.png`       | Images every language uses      |
-| Next to the page  | `./screenshots/settings.png` | Images that differ per language |
-| `static/`         | `/settings.png`              | Files that need a fixed address |
+| Use it for                      | Where             | Path            |
+| ------------------------------- | ----------------- | --------------- |
+| Images every language uses      | `content/assets/` | `@assets/a.png` |
+| Images that differ per language | Next to the page  | `./a.png`       |
+| Files that need a fixed address | `static/`         | `/a.png`        |
 
 - **`content/assets/` holds one copy for all languages.** `@assets/` works from every page, at every folder depth, so you can move a page without changing its image paths.
 - **Next to the page** suits screenshots of a translated interface. A relative path (`./`, `../`) starts from the page's file: for `content/en/account/index.mdx`, `./screenshots/settings.png` is `content/en/account/screenshots/settings.png`. The Norwegian page keeps its own under `content/no/account/`.
