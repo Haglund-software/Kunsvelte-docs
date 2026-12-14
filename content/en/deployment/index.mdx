@@ -56,3 +56,21 @@ With Docker, add it to the build command:
 ```sh
 docker build --build-arg RAILWAY_PUBLIC_DOMAIN=docs.example.com -t my-docs .
 ```
+
+## Add a privacy link
+
+Most hosts log the IP address of everyone who visits, and the site saves the language and theme a reader picks in their browser. As the site's owner, you may have to tell your readers about this. Write your own privacy note, then set its address for the build:
+
+```sh
+VITE_PRIVACY_URL=https://example.com/privacy
+```
+
+The footer then shows a **Privacy** link. Without the variable, it shows nothing.
+
+The note can also be a page on this site. Create `content/en/privacy.mdx`, and set the variable to `/privacy`.
+
+With Docker, add it to the build command:
+
+```sh
+docker build --build-arg VITE_PRIVACY_URL=https://example.com/privacy -t my-docs .
+```

@@ -24,7 +24,7 @@ content/
     └── …
 ```
 
-`/` redirects to the last visited language, or to `/en`. The languages are set in `src/lib/i18n.ts`: to add one, create its folder here and add it to `localeNames`.
+`/` redirects to the language the reader picked in the language menu, or to `/en`. The languages are set in `src/lib/i18n.ts`: to add one, create its folder here and add it to `localeNames`.
 
 ## Languages
 

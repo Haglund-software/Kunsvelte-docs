@@ -53,6 +53,19 @@ From then on, Railway builds and publishes the site each time you push to GitHub
 
 The last step matters because the domain is read while the site is built.
 
+## Add a privacy link
+
+Railway logs the IP address of everyone who visits your site, and [keeps the logs for 90 days](https://station.railway.com/questions/can-http-request-logging-be-disabled-or-30c1f581). You can't turn this off, so mention it in your privacy note. To link to the note in the footer:
+
+<Steps>
+
+1. Open the service's **Variables**, and add `VITE_PRIVACY_URL` with the address of your note.
+2. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on a Mac), and select **Deploy Latest Commit**.
+
+</Steps>
+
+The [deployment guide](/deployment#add-a-privacy-link) explains the variable.
+
 ## Make it faster far away
 
 Railway can keep copies of the site's scripts, styles, and images close to your readers. In the service's **Settings**, find **Edge** and turn on **Enable CDN Caching**. Read more about the [Railway CDN](https://docs.railway.com/networking/cdn).

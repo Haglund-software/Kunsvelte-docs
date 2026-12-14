@@ -56,3 +56,21 @@ Med Docker tar du med domenet når du bygger:
 ```sh
 docker build --build-arg RAILWAY_PUBLIC_DOMAIN=docs.example.com -t my-docs .
 ```
+
+## Legg til en personvernerklæring
+
+De fleste leverandører logger IP-adressen til dem som besøker nettstedet. I tillegg lagres valg av språk og tema i nettleseren. Som eier av nettstedet kan du ha plikt til å informere om dette. Skriv din egen personvernerklæring, og legg inn adressen til den i denne variabelen før nettstedet bygges:
+
+```sh
+VITE_PRIVACY_URL=https://example.com/privacy
+```
+
+Da dukker lenken **Personvern** opp nederst på alle sidene. Uten variabelen vises ingen lenke.
+
+Erklæringen kan også være en side på dette nettstedet. Opprett `content/en/privacy.mdx` og `content/no/privacy.mdx`, og sett variabelen til `/privacy`.
+
+Med Docker tar du med adressen når du bygger:
+
+```sh
+docker build --build-arg VITE_PRIVACY_URL=https://example.com/privacy -t my-docs .
+```

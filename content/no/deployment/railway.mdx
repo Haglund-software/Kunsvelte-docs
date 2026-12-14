@@ -53,6 +53,19 @@ Etter dette oppdateres nettstedet hver gang du pusher til GitHub.
 
 Ikke hopp over det siste steget. Nettstedet må bygges på nytt før det nye domenet tas i bruk.
 
+## Legg til en personvernerklæring
+
+Railway logger IP-adressen til alle som besøker nettstedet ditt, og [lagrer loggene i 90 dager](https://station.railway.com/questions/can-http-request-logging-be-disabled-or-30c1f581). Dette kan ikke slås av, så ta det med i personvernerklæringen din. Slik får du en lenke til den nederst på sidene:
+
+<Steps>
+
+1. Åpne tjenesten i Railway, velg **Variables**, og legg til `VITE_PRIVACY_URL` med adressen til erklæringen.
+2. Trykk <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> på Mac), og velg **Deploy Latest Commit**.
+
+</Steps>
+
+Du kan lese mer om variabelen under [Publisering](/deployment#legg-til-en-personvernerklæring).
+
 ## Slå på CDN
 
 Med CDN hentes bilder, skript og stilark fra en server i nærheten av leseren. Da laster nettstedet raskere i andre deler av verden.

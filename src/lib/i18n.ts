@@ -24,5 +24,5 @@ export function localizeHref(href: string, locale: string | undefined): string {
 	return `${prefix}${path === '/' ? '' : path}${suffix}`;
 }
 
-/** The localStorage key for the last visited language, used by the redirect from `/`. */
+/** The localStorage key for the language the reader picked, used by the redirect from `/`. */
 export const localeKey = 'locale';

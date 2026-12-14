@@ -10,6 +10,7 @@ const english = {
 	themeSystem: 'System',
 	themeLight: 'Light',
 	themeDark: 'Dark',
+	choicesSaved: 'Your choices are saved in this browser.',
 
 	pager: 'Previous and next page',
 	previous: 'Previous',
@@ -22,6 +23,12 @@ const english = {
 
 	untranslatedTitle: 'Not translated yet',
 	untranslatedText: 'This page is not available in your language yet, so it is shown in English.',
+
+	footerLinks: 'Links',
+	madeBy: 'Made by',
+	license: 'MIT License',
+	deploy: 'Deploy on Railway',
+	privacy: 'Privacy',
 
 	// The default titles of <Callout>.
 	note: 'Note',
@@ -41,6 +48,7 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 		themeSystem: 'System',
 		themeLight: 'Lyst',
 		themeDark: 'Mørkt',
+		choicesSaved: 'Valgene dine lagres i denne nettleseren.',
 
 		pager: 'Forrige og neste side',
 		previous: 'Forrige',
@@ -53,6 +61,12 @@ const translations: Partial<Record<Locale, Partial<typeof english>>> = {
 
 		untranslatedTitle: 'Ikke oversatt ennå',
 		untranslatedText: 'Denne siden finnes ikke på norsk ennå, så den vises på engelsk.',
+
+		footerLinks: 'Lenker',
+		madeBy: 'Laget av',
+		license: 'MIT-lisens',
+		deploy: 'Publiser på Railway',
+		privacy: 'Personvern',
 
 		note: 'Merk',
 		tip: 'Tips',

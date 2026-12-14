@@ -6,6 +6,8 @@ RUN bun install --frozen-lockfile
 COPY . .
 # The site's domain, for canonical links
 ARG RAILWAY_PUBLIC_DOMAIN
+# The privacy note linked in the footer. Optional.
+ARG VITE_PRIVACY_URL
 RUN bun run build
 
 # Serve it

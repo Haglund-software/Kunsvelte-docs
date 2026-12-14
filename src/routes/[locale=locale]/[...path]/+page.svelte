@@ -34,7 +34,7 @@ const original = $derived(
 		{/if}
 
 		<article
-			class="mx-auto prose max-w-[80ch] p-6 lg:prose-lg xl:prose-xl 2xl:prose-2xl [&_:is(h1,h2,h3,h4,h5,h6)_a]:no-underline"
+			class="mx-auto prose max-w-[80ch] p-6 xl:prose-lg [&_:is(h1,h2,h3,h4,h5,h6)_a]:no-underline"
 			lang={data.locale}
 		>
 			{#key data.targetPath}

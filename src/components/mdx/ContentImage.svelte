@@ -12,11 +12,7 @@ let { src, alt = '', title }: Props = $props();
 </script>
 
 {#snippet picture()}
-	{#if typeof src === 'string'}
-		<img {src} {alt} loading="lazy" decoding="async">
-	{:else}
-		<enhanced:img {src} {alt} loading="lazy" decoding="async" />
-	{/if}
+	<enhanced:img {src} {alt} loading="lazy" decoding="async" />
 {/snippet}
 
 {#if title}

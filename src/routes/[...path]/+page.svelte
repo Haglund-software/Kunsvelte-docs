@@ -1,4 +1,4 @@
-<!-- Sends URLs without a language, such as `/guides`, to the last visited language or the default one. -->
+<!-- Sends URLs without a language, such as `/guides`, to the language the reader picked or the default one. -->
 <script lang="ts">
 import { defaultLocale, localeKey, locales } from '#lib/i18n.ts';
 import type { PageProps } from './$types';
