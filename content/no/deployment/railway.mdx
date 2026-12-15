@@ -6,7 +6,7 @@ description: Få din egen versjon av nettstedet på nett med Railway, og koble d
 
 # Publiser på Railway
 
-Med denne malen får du din egen versjon av nettstedet på nett, med domene og HTTPS. Den kjører som en [Railway Website](https://docs.railway.com/websites), som er gratis for statiske nettsteder.
+Med denne malen får du din egen versjon av nettstedet på nett, med domene og HTTPS. Du trenger ikke å fylle ut noe.
 
 <CardGrid>
 	<LinkCard
@@ -22,22 +22,30 @@ Med denne malen får du din egen versjon av nettstedet på nett, med domene og H
 
 1. Åpne [malen](https://railway.com/deploy/kunsvelte-template), og velg **Deploy Now**.
 2. Logg inn på Railway, og bekreft.
-3. Sjekk [innstillingene](#sjekk-innstillingene), og publiser på nytt hvis du endret noe.
-4. Vent til nettstedet er ferdig bygget, og åpne adressen du får av Railway.
+3. Vent til nettstedet er ferdig bygget, og åpne adressen du får av Railway.
 
 </Steps>
 
-## Sjekk innstillingene
+## Gjør det om til en Website
 
-Railway skjønner ikke av seg selv at et SvelteKit-prosjekt er et statisk nettsted. Åpne tjenesten, velg **Settings**, og sjekk at det står dette:
+Først kjører nettstedet som en vanlig tjeneste, og den bruker av kvoten i abonnementet ditt. Gjør du den om til en [Railway Website](https://docs.railway.com/websites), blir nettstedet levert som vanlige filer, helt gratis:
 
-| Innstilling      | Verdi         |
-| ---------------- | ------------- |
-| Website type     | `Static site` |
-| Output directory | `build`       |
-| Fallback file    | Tom           |
+<Steps>
 
-Endringer gjelder fra neste gang nettstedet publiseres.
+1. Åpne tjenesten i Railway, og velg **Settings**.
+2. Finn **Serve as a Website** under grenen som er koblet til, og trykk på knappen.
+
+   ![Innstillingene for tjenesten i Railway. Under grenen som er koblet til, står overskriften «Serve as a Website», og en rød pil peker på knappen under.](@assets/upgradeToStaticWebsite.png 'Du finner knappen i innstillingene for tjenesten.')
+
+3. Vent til Railway har publisert nettstedet på nytt, og sjekk at det åpner seg.
+
+</Steps>
+
+<Callout type="warning" title="Dette kan ikke angres">
+
+Vil du tilbake til en vanlig tjeneste, må du publisere malen på nytt.
+
+</Callout>
 
 ## Rediger nettstedet
 
@@ -62,7 +70,8 @@ Har du laget repoet ditt med **Use this template** på GitHub, trenger du ikke m
 
 1. Åpne [railway.com/new](https://railway.com/new), og velg **Website**.
 2. Velg repoet ditt.
-3. Sjekk [innstillingene](#sjekk-innstillingene), og publiser på nytt hvis du endret noe.
+3. Velg **Variables**, og legg til `RAILPACK_SPA_OUTPUT_DIR` med verdien `build`.
+4. Trykk <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> på Mac), og velg **Deploy Latest Commit**.
 
 </Steps>
 
@@ -95,7 +104,9 @@ Du kan lese mer om variabelen under [Publisering](/deployment#legg-til-en-person
 
 Railway installerer pakkene med Bun, kjører `bun run build` og publiserer filene i `build/`. Domenet hentes fra variabelen `RAILWAY_PUBLIC_DOMAIN`.
 
-Du trenger ingen egen server. Railway komprimerer filene og leverer dem fra et [CDN](https://docs.railway.com/networking/cdn) i nærheten av leseren. Går noe galt, kan du åpne **Deployments**, finne en tidligere versjon og velge **Rollback**.
+Railway skjønner ikke av seg selv at et SvelteKit-prosjekt er et statisk nettsted. Variabelen `RAILPACK_SPA_OUTPUT_DIR` forteller hvor de ferdige filene ligger. Den er allerede lagt inn i malen.
+
+En Website trenger ingen egen server. Railway komprimerer filene og leverer dem fra et [CDN](https://docs.railway.com/networking/cdn) i nærheten av leseren. Går noe galt, kan du åpne **Deployments**, finne en tidligere versjon og velge **Rollback**.
 
 To filer i prosjektet styrer hvordan adressene fungerer:
 

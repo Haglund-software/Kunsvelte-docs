@@ -46,7 +46,7 @@ Every `.mdx` file in `content/` is a page, and its folder decides where it appea
 
 ## Deploy
 
-The [Railway template](https://railway.com/deploy/kunsvelte-template) puts the site online as a [Railway Website](https://docs.railway.com/websites), which is free for static sites. The site is plain HTML files, so it also runs on any other static host. See the [deployment guide](https://kunsvelte-docs-production.up.railway.app/en/deployment).
+The [Railway template](https://railway.com/deploy/kunsvelte-template) puts the site online without any settings. Turn it into a [Railway Website](https://docs.railway.com/websites) afterwards, and hosting is free. The site is plain HTML files, so it also runs on any other static host. See the [deployment guide](https://kunsvelte-docs-production.up.railway.app/en/deployment).
 
 ## License
 
