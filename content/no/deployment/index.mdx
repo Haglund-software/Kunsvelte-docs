@@ -12,29 +12,29 @@ Når du kjører `bun run build`, blir alle sidene lagret som vanlige HTML-filer 
 	<LinkCard
 		title="Publiser på Railway"
 		href="/deployment/railway"
-		description="Den enkleste løsningen. Alt er klart på forhånd."
+		description="Gratis for statiske nettsteder, med domene og HTTPS."
 	/>
 	<LinkCard
-		title="Bruk Docker"
-		href="#bruk-docker"
-		description="Kjør nettstedet på din egen server."
+		title="Bruk en annen leverandør"
+		href="#bruk-en-annen-leverandør"
+		description="Alle som støtter statiske nettsteder, kan brukes."
 	/>
 </CardGrid>
 
-## Bruk Docker
+## Test det ferdige nettstedet
 
-Prosjektet har en ferdig `Dockerfile`. Den bygger nettstedet med Bun og bruker Caddy som webserver. Slik prøver du det lokalt:
+Bygg nettstedet og se på det lokalt før du publiserer:
 
 ```sh
-docker build -t my-docs .
-docker run -p 8080:8080 my-docs
+bun run build
+bun run preview
 ```
 
-Åpne [localhost:8080](http://localhost:8080) i nettleseren. Caddy bruker port 8080, men du kan velge en annen port med variabelen `PORT`.
+Åpne [localhost:4173](http://localhost:4173) i nettleseren.
 
 ## Bruk en annen leverandør
 
-Du kan også bruke en leverandør av statiske nettsteder. Da trenger du ikke Docker, bare disse innstillingene:
+Du kan bruke alle leverandører som støtter statiske nettsteder. Legg inn disse innstillingene:
 
 | Innstilling                | Verdi           |
 | -------------------------- | --------------- |
@@ -51,12 +51,6 @@ Sider som ikke er oversatt, har en skjult lenke som viser søkemotorene hvor ori
 RAILWAY_PUBLIC_DOMAIN=docs.example.com
 ```
 
-Med Docker tar du med domenet når du bygger:
-
-```sh
-docker build --build-arg RAILWAY_PUBLIC_DOMAIN=docs.example.com -t my-docs .
-```
-
 ## Legg til en personvernerklæring
 
 De fleste leverandører logger IP-adressen til dem som besøker nettstedet. I tillegg lagres valg av språk og tema i nettleseren. Som eier av nettstedet kan du ha plikt til å informere om dette. Skriv din egen personvernerklæring, og legg inn adressen til den i denne variabelen før nettstedet bygges:
@@ -68,9 +62,3 @@ VITE_PRIVACY_URL=https://example.com/privacy
 Da dukker lenken **Personvern** opp nederst på alle sidene. Uten variabelen vises ingen lenke.
 
 Erklæringen kan også være en side på dette nettstedet. Opprett `content/en/privacy.mdx` og `content/no/privacy.mdx`, og sett variabelen til `/privacy`.
-
-Med Docker tar du med adressen når du bygger:
-
-```sh
-docker build --build-arg VITE_PRIVACY_URL=https://example.com/privacy -t my-docs .
-```
